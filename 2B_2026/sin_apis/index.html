@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teclab · Últimas horas para regularizar</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:transparent;color:#1f2937}
+.card{width:100%;padding:clamp(18px,3vw,34px);border-radius:14px;background:#f5f7fa;overflow:hidden}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px);margin:0 auto clamp(14px,2vw,22px)}
+.title{margin:0;text-align:center;font-size:clamp(23px,3vw,34px);line-height:1.2;font-weight:700;color:#1f2937}
+.rocket-area{position:relative;flex:0 0 clamp(70px,9vw,108px);width:clamp(70px,9vw,108px);height:clamp(70px,9vw,108px);display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px dashed rgba(14,116,144,.35);background:radial-gradient(circle,rgba(56,189,248,.2),rgba(245,247,250,0) 72%)}
+.rocket{width:clamp(54px,7vw,82px);height:clamp(54px,7vw,82px);overflow:visible;animation:rocket-fly 2.4s ease-in-out infinite;transform-origin:center}
+.flame{transform-origin:32px 48px;animation:flame-flicker .22s ease-in-out infinite alternate}
+@keyframes rocket-fly{0%,100%{transform:translate(0,3px) rotate(-5deg)}50%{transform:translate(6px,-7px) rotate(5deg)}}
+@keyframes flame-flicker{from{transform:scaleY(.72) scaleX(.9);opacity:.75}to{transform:scaleY(1.18) scaleX(1.08);opacity:1}}
+.countdown-wrap{width:100%;max-width:1250px;margin:0 auto clamp(18px,2.5vw,28px)}
+.countdown{width:100%;display:flex;justify-content:center;gap:clamp(8px,1.5vw,16px);flex-wrap:wrap}
+.unit{flex:1 1 0;min-width:0;max-width:none;padding:clamp(14px,2.2vw,23px) 10px;border-radius:11px;background:#fff;text-align:center;box-shadow:0 2px 8px rgba(31,41,55,.035)}
+.number{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.1;color:#1f2937;font-variant-numeric:tabular-nums}
+.label{margin-top:7px;font-size:clamp(10px,1.4vw,13px);font-weight:700;letter-spacing:.6px;color:#6b7280}
+.info-panel{display:grid;grid-template-columns:1fr;gap:clamp(10px,1.5vw,16px);width:100%;max-width:1450px;margin:0 auto}
+.info-box{min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,36px);padding:clamp(16px,2.2vw,24px) clamp(20px,3vw,34px);border-radius:12px;background:#fff;min-height:104px}
+.checklist-title{flex:0 0 27%;margin:0;font-size:clamp(17px,1.8vw,20px);line-height:1.3;font-weight:700;color:#1f2937}
+.check-item{display:flex;align-items:center;gap:8px;margin:0;font-size:clamp(14px,1.55vw,17px);line-height:1.4;color:#374151;white-space:normal;min-width:0;flex:1 1 0}
+.check-item:last-child{margin-bottom:0}
+.check-item > span:last-child{min-width:0;overflow-wrap:break-word}
+.check-icon{flex:0 0 21px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#dcfce7;color:#15803d;font-size:15px;font-weight:700}
+.reminder{font-size:clamp(14px,1.55vw,17px);line-height:1.5;color:#4b5563;text-align:left}
+.reminder strong{color:#1f2937}
+.reminder-icon{font-size:26px;margin-right:8px;vertical-align:-2px}
+.reminder > div:first-child{flex:0 0 27%;font-size:clamp(17px,1.8vw,20px);font-weight:700;line-height:1.3;margin:0;color:#1f2937;white-space:nowrap}
+.finished{width:100%;font-size:clamp(20px,3vw,28px);font-weight:700;padding:16px 8px;color:#b91c1c;text-align:center}
+@media(max-width:600px){
+.card{padding:17px 13px;border-radius:10px}
+.info-box{flex-direction:column;align-items:stretch;gap:10px}
+.checklist-title,.reminder > div:first-child{flex:initial}
+.check-item{font-size:14px}
+.reminder{text-align:left}
+.hero{gap:10px;margin-bottom:14px}
+.title{font-size:clamp(21px,5vw,27px)}
+.rocket-area{flex-basis:64px;width:64px;height:64px}
+.rocket{width:49px;height:49px}
+.countdown-wrap{margin-bottom:15px}
+.unit{flex:1 1 calc(50% - 8px);padding:13px 8px}
+.info-panel{grid-template-columns:1fr;gap:10px}
+.info-box{min-height:0;padding:16px}
+.checklist-title{margin-bottom:12px}
+.check-item{gap:8px;font-size:13px;white-space:normal}
+.reminder{font-size:14px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.rocket,.flame{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hero">
+    <h1 class="title">¡Últimas horas para regularizar!</h1>
+    <div class="rocket-area" aria-hidden="true">
+      <svg class="rocket" viewBox="0 0 64 64">
+        <path class="flame" d="M27 43 C23 50 26 55 29 59 C30 54 34 53 33 47 L31 42 Z" fill="#fb923c"/>
+        <path class="flame" d="M29 45 C28 50 30 52 30 55 C33 51 33 48 32 44 Z" fill="#fde047"/>
+        <path d="M32 5 C23 13 20 25 22 39 L32 47 L42 39 C44 25 41 13 32 5 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M22 30 L13 39 L22 40 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
+        <path d="M42 30 L51 39 L42 40 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
+        <circle cx="32" cy="24" r="5.5" fill="#0c3b6e" stroke="#38bdf8" stroke-width="2"/>
+        <path d="M27 43 L32 48 L37 43" fill="none" stroke="#0c3b6e" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Segundo elemento: contador destacado -->
+  <div class="countdown-wrap">
+    <div id="countdown" class="countdown" aria-live="polite">
+      <div class="unit"><div id="days" class="number">--</div><div class="label">DÍAS</div></div>
+      <div class="unit"><div id="hours" class="number">--</div><div class="label">HORAS</div></div>
+      <div class="unit"><div id="minutes" class="number">--</div><div class="label">MINUTOS</div></div>
+      <div class="unit"><div id="seconds" class="number">--</div><div class="label">SEGUNDOS</div></div>
+    </div>
+  </div>
+
+  <!-- Bloque inferior dividido en dos cuadrantes -->
+  <div class="info-panel">
+    <section class="info-box" aria-label="Checklist rumbo al final">
+      <h2 class="checklist-title">Checklist rumbo al final:</h2>
+      <div class="check-item"><span class="check-icon" aria-hidden="true">✓</span><span><strong>Autoevaluación 4</strong> aprobada con 60 puntos o más.</span></div>
+      
+    </section>
+
+    <section class="info-box reminder" id="footer" aria-label="Recordatorio sobre inscripción al examen final">
+      <div><span class="reminder-icon" aria-hidden="true">⚠️</span><strong>¡Importante!</strong></div>
+      <div>Una vez regularizada la materia, inscribite cuanto antes al examen final. Recordá que tenés un plazo máximo de 6 meses para hacerlo. Verificá la fecha de vencimiento en Portal Alumno → Inicio → Regulares.</div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Cuenta hasta el próximo 13 de diciembre a las 23:59:59,
+  // utilizando la hora local del dispositivo.
+  var now=new Date(),year=now.getFullYear();
+  var target=new Date(year,11,13,23,59,59).getTime();
+  if(target<now.getTime()) target=new Date(year+1,11,13,23,59,59).getTime();
+
+  var d=document.getElementById("days"),h=document.getElementById("hours");
+  var m=document.getElementById("minutes"),s=document.getElementById("seconds");
+  var countdown=document.getElementById("countdown");
+  var footer=document.getElementById("footer");
+  function pad(n){return String(n).padStart(2,"0")}
+  function update(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      countdown.innerHTML='<div class="finished">🔴 ¡Llegó el cierre de cursada!</div>';
+      
+      return;
+    }
+    var total=Math.floor(diff/1000);
+    d.textContent=Math.floor(total/86400);
+    h.textContent=pad(Math.floor(total/3600)%24);
+    m.textContent=pad(Math.floor(total/60)%60);
+    s.textContent=pad(total%60);
+  }
+  update();
+  window.setInterval(update,1000);
+})();
+</script>
+</body>
+</html>
