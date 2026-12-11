@@ -34,23 +34,63 @@ body{font-family:Arial,Helvetica,sans-serif;background:transparent;color:#1f2937
 .reminder > div:first-child{flex:0 0 27%;font-size:clamp(17px,1.8vw,20px);font-weight:700;line-height:1.3;margin:0;color:#1f2937;white-space:nowrap}
 .finished{width:100%;font-size:clamp(20px,3vw,28px);font-weight:700;padding:16px 8px;color:#b91c1c;text-align:center}
 @media(max-width:600px){
-.card{padding:17px 13px;border-radius:10px}
-.info-box{flex-direction:column;align-items:stretch;gap:10px}
-.checklist-title,.reminder > div:first-child{flex:initial}
-.check-item{font-size:14px}
-.reminder{text-align:left}
-.hero{gap:10px;margin-bottom:14px}
-.title{font-size:clamp(21px,5vw,27px)}
-.rocket-area{flex-basis:64px;width:64px;height:64px}
-.rocket{width:49px;height:49px}
-.countdown-wrap{margin-bottom:15px}
-.unit{flex:1 1 calc(50% - 8px);padding:13px 8px}
-.info-panel{grid-template-columns:1fr;gap:10px}
-.info-box{min-height:0;padding:16px}
-.checklist-title{margin-bottom:12px}
-.check-item{gap:8px;font-size:13px;white-space:normal}
-.reminder{font-size:14px;line-height:1.5}
+  html,body{min-height:0;height:auto}
+  .card{padding:10px 9px 10px;border-radius:9px;overflow:visible}
+  .hero{gap:6px;margin-bottom:7px}
+  .title{font-size:clamp(17px,4.6vw,21px);line-height:1.12}
+  .rocket-area{flex:0 0 42px;width:42px;height:42px}
+  .rocket{width:32px;height:32px}
+  .countdown-wrap{margin-bottom:8px}
+  .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .unit{min-width:0;padding:7px 3px;border-radius:7px}
+  .number{font-size:clamp(20px,6vw,27px);line-height:1}
+  .label{margin-top:3px;font-size:8px;letter-spacing:.2px}
+  .info-panel{grid-template-columns:1fr;gap:6px}
+  .info-box{min-height:0;padding:9px 11px;flex-direction:column;align-items:stretch;gap:5px;border-radius:8px}
+  .checklist-title{flex:initial;margin:0 0 1px;font-size:15px;line-height:1.15}
+  .check-item{flex:initial;gap:6px;font-size:12px;line-height:1.2;white-space:normal;margin:0 0 3px}
+  .check-icon{flex-basis:16px;width:16px;height:16px;font-size:11px}
+  .reminder{font-size:12px;line-height:1.25;text-align:left}
+  .reminder > div:first-child{flex:initial;font-size:15px;line-height:1.15;margin:0 0 1px}
+  .reminder-icon{font-size:17px;margin-right:4px}
+  .finished{font-size:16px;padding:7px 4px}
 }
+
+.finished-screen[hidden]{display:none!important}
+.finished-screen{width:100%;min-height:clamp(430px,70vh,560px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(12px,2vh,20px);padding:clamp(12px,2vw,24px) 0}
+.finished-hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.finished-symbol{font-size:clamp(34px,5vw,52px);line-height:1}
+.finished-hero h1{margin:0;font-size:clamp(25px,3.4vw,36px);line-height:1.15;color:#1f2937}
+.finished-subtitle{margin:0;font-size:clamp(15px,1.8vw,19px);line-height:1.4;color:#4b5563;text-align:center}
+.finished-panel{width:100%;background:#fff;border-radius:12px;padding:clamp(14px,2vw,22px) clamp(16px,2.5vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.finished-panel h2{margin:0;color:#1f2937;font-size:clamp(17px,2vw,21px);line-height:1.25}
+.finished-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.finished-checks p{display:flex;align-items:flex-start;gap:9px;margin:0;font-size:clamp(14px,1.6vw,17px);line-height:1.4;color:#374151}
+.finished-check-icon{flex:0 0 21px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#dcfce7;color:#15803d;font-size:14px;font-weight:700}
+.exam-panel p{margin:0;font-size:clamp(14px,1.6vw,17px);line-height:1.45;color:#4b5563}
+.finished-callout{background:#e0f2fe;border:1px solid #bae6fd;border-radius:11px;padding:clamp(12px,1.8vw,18px);text-align:center;color:#075985;font-size:clamp(15px,1.8vw,19px);line-height:1.35;font-weight:700}
+.card.finished-state{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.card.finished-state .finished-screen{flex:1}
+@media(max-width:600px){
+  .card.finished-state{min-height:100vh;padding:12px 10px}
+  .finished-screen{min-height:0;gap:10px;padding:4px 0}
+  .finished-hero{gap:5px}
+  .finished-symbol{font-size:34px}
+  .finished-hero h1{font-size:clamp(21px,6vw,27px)}
+  .finished-subtitle{font-size:clamp(13px,3.7vw,15px);line-height:1.3}
+  .finished-panel{padding:11px 12px;gap:8px;border-radius:9px}
+  .finished-panel h2{font-size:15px}
+  .finished-checks{grid-template-columns:1fr;gap:7px}
+  .finished-checks p,.exam-panel p{font-size:13px;line-height:1.35}
+  .finished-check-icon{flex-basis:18px;width:18px;height:18px;font-size:12px}
+  .finished-callout{padding:10px;font-size:14px;line-height:1.3}
+}
+@media(max-width:360px){
+  .finished-screen{gap:8px}
+  .finished-panel{padding:9px 10px}
+  .finished-checks p,.exam-panel p{font-size:12px}
+}
+
 @media(prefers-reduced-motion:reduce){.rocket,.flame{animation:none!important}}
 </style>
 </head>
@@ -86,14 +126,41 @@ body{font-family:Arial,Helvetica,sans-serif;background:transparent;color:#1f2937
     <section class="info-box" aria-label="Checklist rumbo al final">
       <h2 class="checklist-title">Checklist rumbo al final:</h2>
       <div class="check-item"><span class="check-icon" aria-hidden="true">✓</span><span><strong>Autoevaluación 4</strong> aprobada con 60 puntos o más.</span></div>
-      
+      <div class="check-item"><span class="check-icon" aria-hidden="true">✓</span><span><strong>API 4</strong> entregada.</span></div>
     </section>
 
     <section class="info-box reminder" id="footer" aria-label="Recordatorio sobre inscripción al examen final">
       <div><span class="reminder-icon" aria-hidden="true">⚠️</span><strong>¡Importante!</strong></div>
-      <div>Una vez regularizada la materia, inscribite cuanto antes al examen final. Recordá que tenés un plazo máximo de 6 meses para hacerlo. Verificá la fecha de vencimiento en Portal Alumno → Inicio → Regulares.</div>
+      <div>Una vez regularizada la materia, inscribite al examen final. Recordá hacerlo antes de cumplidos los 6 meses. Verificá su vencimiento en Portal alumno / Inicio / Regulares.</div>
     </section>
   </div>
+
+  <main class="finished-screen" id="finished-screen" hidden aria-live="polite">
+    <header class="finished-hero">
+      <div class="finished-symbol" aria-hidden="true">🎉</div>
+      <h1>¡Finalizó la cursada!</h1>
+      <p class="finished-subtitle">Ya no se pueden hacer entregas ni completar autoevaluaciones.</p>
+    </header>
+
+    <section class="finished-panel">
+      <h2>📌 ¿Qué tenés que tener en cuenta?</h2>
+      <div class="finished-checks">
+        <p><span class="finished-check-icon" aria-hidden="true">✓</span><span><strong>Autoevaluación 4:</strong> aprobada con 60 puntos o más.</span></p>
+       
+      </div>
+    </section>
+
+    <section class="finished-panel exam-panel">
+      <h2>📅 Próximo paso: inscribite al examen final</h2>
+      <p>Una vez regularizada la materia, recordá inscribirte al examen final antes de que se cumplan los 6 meses.</p>
+      <p>Verificá el vencimiento de la materia en <strong>Portal alumno / Inicio / Regulares</strong>.</p>
+    </section>
+
+    <footer class="finished-callout">
+      ¡No dejes pasar la oportunidad de avanzar hacia tu título! 🚀
+    </footer>
+  </main>
+
 </div>
 
 <script>
@@ -112,8 +179,11 @@ body{font-family:Arial,Helvetica,sans-serif;background:transparent;color:#1f2937
   function update(){
     var diff=target-Date.now();
     if(diff<=0){
-      countdown.innerHTML='<div class="finished">🔴 ¡Llegó el cierre de cursada!</div>';
-      
+      document.querySelector(".hero").hidden=true;
+      document.querySelector(".countdown-wrap").hidden=true;
+      document.querySelector(".info-panel").hidden=true;
+      document.getElementById("finished-screen").hidden=false;
+      document.querySelector(".card").classList.add("finished-state");
       return;
     }
     var total=Math.floor(diff/1000);
